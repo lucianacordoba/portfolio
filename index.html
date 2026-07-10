@@ -131,10 +131,31 @@
     color: var(--text-muted);
     font-size: 0.85rem;
     letter-spacing: 0.5px;
+    overflow: hidden;
+  }
+  .project-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
   }
   .project-card h3 { font-size: 1.1rem; }
-  .project-card p { color: var(--text-muted); font-size: 0.92rem; flex-grow: 1; }
+  .project-card p { color: var(--text-muted); font-size: 0.92rem; }
   .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-why {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 2px;
+    flex-grow: 1;
+  }
+  .project-why p {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+  .project-why p:last-child { margin-bottom: 0; }
+  .project-why strong { color: var(--accent); font-weight: 600; }
   .project-links { display: flex; gap: 14px; font-size: 0.88rem; margin-top: 4px; }
   .project-links a { color: var(--accent-2); font-weight: 600; }
   .project-links a:hover { color: var(--accent); }
@@ -246,49 +267,82 @@
 
 <section id="projects">
   <h2 class="section-title">Projects</h2>
-  <p class="section-sub">A selection of my work. Replace each card with links to your own repositories as you publish them.</p>
+  <p class="section-sub">A selection of end-to-end data analysis projects across different industries — software delivery, real estate, banking, and retail.</p>
   <div class="projects-grid">
 
     <div class="project-card">
-      <div class="project-thumb">IMAGE / SCREENSHOT</div>
+      <div class="project-thumb"><img src="jira_risk_dashboard.png" alt="Predictive Risk Model dashboard"></div>
       <h3>Predictive Risk Model for Software Delivery</h3>
-      <p>Mined and analyzed over 90 features and 120 bugs from historical Jira changelogs to build a predictive risk model using Jira Rovo Agents and JQL. Designed automated triggers that proactively alert tech leads before delays impact sprint timelines, driving measurable improvements in delivery predictability.</p>
+      <p>Mined and analyzed a 210-ticket Jira changelog (features + bugs) to uncover a compound delay pattern, fitting a regression model that recovered the empirical rule: testing time scales ~0.8x per QA rejection. Built automated risk flags to proactively surface high-risk tickets before delays impact sprint timelines.</p>
       <div class="project-tags">
+        <span class="tag">Python</span>
         <span class="tag">EDA</span>
-        <span class="tag">JQL</span>
-        <span class="tag">AI Automation</span>
+        <span class="tag">Regression</span>
+      </div>
+      <div class="project-why">
+        <p><strong>Why:</strong> The team's Jira history was full of unused data on delays and rework — an opportunity to turn it into a proactive risk signal instead of a reactive status report.</p>
+        <p><strong>Why it matters:</strong> Flagging a ticket as high-risk before it derails a sprint saves rework time and protects delivery deadlines, instead of explaining delays after the fact.</p>
+        <p><strong>Result:</strong> Found a hidden anomaly (5-point tickets took 33% longer than 8-point tickets) and a formula quantifying rework cost per QA rejection — turning a vague complaint into a specific process fix.</p>
       </div>
       <div class="project-links">
-        <a href="#">GitHub →</a>
-        <a href="#">Demo →</a>
+        <a href="https://github.com/lucianacordoba/jira-risk-model">GitHub →</a>
       </div>
     </div>
 
     <div class="project-card">
-      <div class="project-thumb">IMAGE / SCREENSHOT</div>
+      <div class="project-thumb"><img src="real_estate_dashboard.png" alt="Real Estate Market Analysis dashboard"></div>
       <h3>Real Estate Market Analysis</h3>
-      <p>Conducted statistical market analysis for Metrafy, a real estate market intelligence firm. Compared median vs. average pricing to identify outlier-driven distortions, delivering more accurate, decision-ready insights on neighborhood-level pricing trends.</p>
+      <p>Analyzed 475 listings across 7 Buenos Aires neighborhoods to quantify how premium listings distort average pricing. Found that in Palermo, 12 premium units (of 65) inflate the mean price/m² by ~25%, making median the recommended metric for pricing decisions in mixed markets.</p>
       <div class="project-tags">
+        <span class="tag">Python</span>
         <span class="tag">Statistics</span>
         <span class="tag">Real Estate</span>
       </div>
+      <div class="project-why">
+        <p><strong>Why:</strong> Market reports were using a single "average price" that treated luxury and standard listings the same, risking misleading pricing guidance in mixed neighborhoods.</p>
+        <p><strong>Why it matters:</strong> A buyer or seller relying on an inflated average could misjudge a fair price by 20-30%, undermining trust in the report.</p>
+        <p><strong>Result:</strong> Palermo's average was 29.8% higher than its median, driven by just 12 listings (18% of the sample) — establishing a clear rule for when to report median instead of mean.</p>
+      </div>
       <div class="project-links">
-        <a href="#">GitHub →</a>
-        <a href="#">Demo →</a>
+        <a href="https://github.com/lucianacordoba/real-estate-market-analysis">GitHub →</a>
       </div>
     </div>
 
     <div class="project-card">
-      <div class="project-thumb">IMAGE / SCREENSHOT</div>
-      <h3>[Project name]</h3>
-      <p>Short description: the problem you solved, what you built, and the measurable result you delivered.</p>
+      <div class="project-thumb"><img src="bank_churn_dashboard.png" alt="Customer Churn & Credit Risk dashboard"></div>
+      <h3>Customer Churn & Credit Risk Analysis</h3>
+      <p>Modeled a retail bank's customer base as a relational database (SQLite) and used SQL — including a CTE with window functions — to trace churn back to a measurable engagement drop, and to segment customers into credit-risk tiers.</p>
       <div class="project-tags">
-        <span class="tag">Power BI</span>
-        <span class="tag">Dashboard</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Python</span>
+        <span class="tag">Banking</span>
+      </div>
+      <div class="project-why">
+        <p><strong>Why:</strong> The bank could see who had churned, but not what happened right before — a lagging indicator instead of an actionable one.</p>
+        <p><strong>Why it matters:</strong> A retention team can't act on "customer already left." They need a signal early enough to intervene.</p>
+        <p><strong>Result:</strong> Churned customers showed a 55% drop in transactions in their final months, and single-product customers churned at 3x the rate of multi-product customers.</p>
       </div>
       <div class="project-links">
-        <a href="#">GitHub →</a>
-        <a href="#">Demo →</a>
+        <a href="https://github.com/lucianacordoba/bank-churn-risk-analysis">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-thumb"><img src="global_retail_dashboard.png" alt="Global Retail Sales Performance dashboard"></div>
+      <h3>Global Retail Sales Performance Analysis</h3>
+      <p>Analyzed 3,600 multi-currency orders across 5 regions for a global retail chain, normalizing every figure to USD before measuring seasonality, category-level return rates, and stockout-driven revenue loss.</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Retail</span>
+        <span class="tag">Multi-currency</span>
+      </div>
+      <div class="project-why">
+        <p><strong>Why:</strong> Revenue was being reported across 5 currencies without normalization — a silent error that makes any cross-region total meaningless.</p>
+        <p><strong>Why it matters:</strong> A wrong "total revenue" number doesn't look wrong — it just quietly misleads every decision built on top of it.</p>
+        <p><strong>Result:</strong> Holiday season revenue was 93% above average, and stockouts in the most-affected category cost an estimated $13.6K in lost holiday sales.</p>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/lucianacordoba/global-retail-analysis">GitHub →</a>
       </div>
     </div>
 
