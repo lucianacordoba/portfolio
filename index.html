@@ -273,16 +273,16 @@
     <div class="project-card">
       <div class="project-thumb"><img src="jira_risk_dashboard.png" alt="Predictive Risk Model dashboard"></div>
       <h3>Predictive Risk Model for Software Delivery</h3>
-      <p>Mined and analyzed a 210-ticket Jira changelog (features + bugs) to uncover a compound delay pattern, fitting a regression model that recovered the empirical rule: testing time scales ~0.8x per QA rejection. Built automated risk flags to proactively surface high-risk tickets before delays impact sprint timelines.</p>
+      <p>Mined a 210-ticket Jira changelog looking for a delay pattern, then fit a regression that recovered an empirical rule: testing time scales about 0.8x for every QA rejection. Built a simple risk flag on top so high-risk tickets get caught before they derail a sprint.</p>
       <div class="project-tags">
         <span class="tag">Python</span>
         <span class="tag">EDA</span>
         <span class="tag">Regression</span>
       </div>
       <div class="project-why">
-        <p><strong>Why:</strong> The team's Jira history was full of unused data on delays and rework — an opportunity to turn it into a proactive risk signal instead of a reactive status report.</p>
-        <p><strong>Why it matters:</strong> Flagging a ticket as high-risk before it derails a sprint saves rework time and protects delivery deadlines, instead of explaining delays after the fact.</p>
-        <p><strong>Result:</strong> Found a hidden anomaly (5-point tickets took 33% longer than 8-point tickets) and a formula quantifying rework cost per QA rejection — turning a vague complaint into a specific process fix.</p>
+        <p><strong>Why:</strong> Jira was sitting on a lot of unused timing data. Nobody had gone back and asked what it could actually predict.</p>
+        <p><strong>Why it matters:</strong> Catching a high-risk ticket before it derails a sprint saves rework time. Explaining the delay after it happened doesn't.</p>
+        <p><strong>Result:</strong> Found that 5-point tickets took 33% longer than 8-point tickets, a hidden anomaly, plus a formula for exactly how much each QA rejection costs in rework time.</p>
       </div>
       <div class="project-links">
         <a href="https://github.com/lucianacordoba/jira-risk-model">GitHub →</a>
@@ -292,16 +292,16 @@
     <div class="project-card">
       <div class="project-thumb"><img src="real_estate_dashboard.png" alt="Real Estate Market Analysis dashboard"></div>
       <h3>Real Estate Market Analysis</h3>
-      <p>Analyzed 475 listings across 7 Buenos Aires neighborhoods to quantify how premium listings distort average pricing. Found that in Palermo, 12 premium units (of 65) inflate the mean price/m² by ~25%, making median the recommended metric for pricing decisions in mixed markets.</p>
+      <p>Looked at 475 listings across 7 Buenos Aires neighborhoods to check whether the average price per m² actually reflects what a typical buyer pays. In Palermo, 12 premium units out of 65 turned out to inflate the mean by close to 25%.</p>
       <div class="project-tags">
         <span class="tag">Python</span>
         <span class="tag">Statistics</span>
         <span class="tag">Real Estate</span>
       </div>
       <div class="project-why">
-        <p><strong>Why:</strong> Market reports were using a single "average price" that treated luxury and standard listings the same, risking misleading pricing guidance in mixed neighborhoods.</p>
-        <p><strong>Why it matters:</strong> A buyer or seller relying on an inflated average could misjudge a fair price by 20-30%, undermining trust in the report.</p>
-        <p><strong>Result:</strong> Palermo's average was 29.8% higher than its median, driven by just 12 listings (18% of the sample) — establishing a clear rule for when to report median instead of mean.</p>
+        <p><strong>Why:</strong> Market reports were quoting a single average price that treated luxury and standard units the same. Risky in a neighborhood with a real premium segment.</p>
+        <p><strong>Why it matters:</strong> An inflated average can throw off a buyer or seller's sense of a fair price by 20-30%.</p>
+        <p><strong>Result:</strong> Palermo's average sat 29.8% above its median, driven by just 18% of the listings, enough to set a clear rule for when median beats mean.</p>
       </div>
       <div class="project-links">
         <a href="https://github.com/lucianacordoba/real-estate-market-analysis">GitHub →</a>
@@ -311,16 +311,16 @@
     <div class="project-card">
       <div class="project-thumb"><img src="bank_churn_dashboard.png" alt="Customer Churn & Credit Risk dashboard"></div>
       <h3>Customer Churn & Credit Risk Analysis</h3>
-      <p>Modeled a retail bank's customer base as a relational database (SQLite) and used SQL — including a CTE with window functions — to trace churn back to a measurable engagement drop, and to segment customers into credit-risk tiers.</p>
+      <p>Modeled a retail bank's customers as a relational database in SQLite and used real SQL, including a CTE with a window function, to trace churn back to something measurable, and to sort customers into credit-risk tiers.</p>
       <div class="project-tags">
         <span class="tag">SQL</span>
         <span class="tag">Python</span>
         <span class="tag">Banking</span>
       </div>
       <div class="project-why">
-        <p><strong>Why:</strong> The bank could see who had churned, but not what happened right before — a lagging indicator instead of an actionable one.</p>
-        <p><strong>Why it matters:</strong> A retention team can't act on "customer already left." They need a signal early enough to intervene.</p>
-        <p><strong>Result:</strong> Churned customers showed a 55% drop in transactions in their final months, and single-product customers churned at 3x the rate of multi-product customers.</p>
+        <p><strong>Why:</strong> The bank could see who had already churned, but nothing that flagged it coming.</p>
+        <p><strong>Why it matters:</strong> "The customer already left" isn't something a retention team can act on. They need the signal earlier.</p>
+        <p><strong>Result:</strong> Churned customers showed a 55% drop in transactions in their final months, and customers with just one product churned at 3x the rate of multi-product customers.</p>
       </div>
       <div class="project-links">
         <a href="https://github.com/lucianacordoba/bank-churn-risk-analysis">GitHub →</a>
@@ -330,16 +330,16 @@
     <div class="project-card">
       <div class="project-thumb"><img src="global_retail_dashboard.png" alt="Global Retail Sales Performance dashboard"></div>
       <h3>Global Retail Sales Performance Analysis</h3>
-      <p>Analyzed 3,600 multi-currency orders across 5 regions for a global retail chain, normalizing every figure to USD before measuring seasonality, category-level return rates, and stockout-driven revenue loss.</p>
+      <p>Analyzed 3,600 multi-currency orders across 5 regions for a global retail chain. The step that mattered most was normalizing everything to USD before measuring anything else — seasonality, return rates, stockout losses.</p>
       <div class="project-tags">
         <span class="tag">Python</span>
         <span class="tag">Retail</span>
         <span class="tag">Multi-currency</span>
       </div>
       <div class="project-why">
-        <p><strong>Why:</strong> Revenue was being reported across 5 currencies without normalization — a silent error that makes any cross-region total meaningless.</p>
-        <p><strong>Why it matters:</strong> A wrong "total revenue" number doesn't look wrong — it just quietly misleads every decision built on top of it.</p>
-        <p><strong>Result:</strong> Holiday season revenue was 93% above average, and stockouts in the most-affected category cost an estimated $13.6K in lost holiday sales.</p>
+        <p><strong>Why:</strong> Revenue was being reported across 5 currencies without conversion, an error that makes any cross-region total meaningless.</p>
+        <p><strong>Why it matters:</strong> A wrong total doesn't look wrong. It just quietly misleads every decision built on top of it.</p>
+        <p><strong>Result:</strong> Holiday revenue ran 93% above the yearly average, and stockouts in the worst-hit category cost an estimated $13.6K in lost holiday sales.</p>
       </div>
       <div class="project-links">
         <a href="https://github.com/lucianacordoba/global-retail-analysis">GitHub →</a>
@@ -349,16 +349,16 @@
     <div class="project-card">
       <div class="project-thumb"><img src="ai_sprint_agent_dashboard.png" alt="AI Sprint Risk & Reporting Agent dashboard"></div>
       <h3>AI Sprint Risk & Reporting Agent</h3>
-      <p>Designed and configured three AI agents (Atlassian Rovo + Gemini) for a US-based software company's mobile team, built on a Python risk model derived from historical Jira data: pre-testing risk scoring with bilingual escalations, weekly executive reporting, and a daily QA digest.</p>
+      <p>Designed and configured three AI agents (Atlassian Rovo + Gemini) for a US-based software company's mobile team, built on a Python risk model pulled from historical Jira data: pre-testing risk scoring with bilingual escalations, a weekly executive report, and a daily QA digest.</p>
       <div class="project-tags">
         <span class="tag">Python</span>
         <span class="tag">AI Agents</span>
         <span class="tag">Prompt Engineering</span>
       </div>
       <div class="project-why">
-        <p><strong>Why:</strong> A quarterly report on sprint delays tells a team what already went wrong. The goal was a system that flags a high-risk ticket before it enters Testing, when there's still time to act.</p>
-        <p><strong>Why it matters:</strong> An agent that hands a tech lead a ready-to-post, bilingual escalation message — backed by a real formula, not a gut feeling — turns data analysis into an action someone actually takes.</p>
-        <p><strong>Result:</strong> Recovered an empirical formula (testing time compounds ~0.75x per QA rejection) and used it to auto-score a live backlog, flagging 6 tickets as Critical risk and 2 as blocked on missing requirements before they reached QA.</p>
+        <p><strong>Why:</strong> A quarterly report on delays tells a team what already went wrong. I wanted something that flags a risky ticket while there's still time to act on it.</p>
+        <p><strong>Why it matters:</strong> Handing a tech lead a ready-to-post, bilingual escalation, backed by an actual formula and not a hunch, is what turns an analysis into something someone actually acts on.</p>
+        <p><strong>Result:</strong> Recovered a formula showing testing time compounds about 0.75x per QA rejection, then used it to score a live backlog: 6 tickets flagged Critical, 2 flagged blocked on missing requirements, before either reached QA.</p>
       </div>
       <div class="project-links">
         <a href="https://github.com/lucianacordoba/ai-sprint-risk-agent">GitHub →</a>
