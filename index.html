@@ -53,7 +53,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;heigh
 nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(48px,7vw,96px) 0 clamp(40px,6vw,80px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(40px,6vw,80px)}
 .hero p.lead{margin:24px 0 30px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .avail{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--ink2);margin-bottom:22px}
@@ -61,9 +61,10 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .stage{position:relative;aspect-ratio:1/1;max-height:560px}
 .panel{position:absolute;border-radius:20px;background:var(--card);border:1px solid var(--line);border-top-color:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow);padding:16px;animation:float 9s ease-in-out infinite}
 .panel .ph{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:10px}
-.p1{left:0;top:6%;width:62%;animation-delay:-2s}
+.photo{position:absolute;inset:0 0 0 14%;margin:0;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.p1{left:0;top:8%;width:56%;animation-delay:-2s}
 .p2{right:0;top:30%;width:58%;animation-delay:-5s}
-.p3{left:10%;bottom:2%;width:56%}
+.p3{left:2%;bottom:6%;width:46%}
 .msg{font-size:13px;line-height:1.4;padding:8px 11px;border-radius:12px;margin-bottom:7px;max-width:88%}
 .msg.a{background:var(--bg2)}.msg.b{background:var(--ink);color:var(--bg);margin-left:auto}
 .tick{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
@@ -93,7 +94,11 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .card{display:flex;flex-direction:column;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:0 1px 2px rgba(24,24,27,.04);transition:transform .3s,box-shadow .3s}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .thumb{position:relative;aspect-ratio:16/10;background:var(--bg2);overflow:hidden;border-bottom:1px solid var(--line)}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.thumb>img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.card:hover .thumb>img{transform:scale(1.03)}
+.inset{position:absolute;right:12px;bottom:12px;width:42%;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 40px -12px rgba(0,0,0,.55)}
+.inset img{display:block;width:100%}
+.peek{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(20,20,19,.72);color:#EFEAE2;backdrop-filter:blur(8px)}
 .thumb svg{width:100%;height:100%;display:block}
 .badge{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);display:inline-flex;align-items:center;gap:6px}
 .badge.conf::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--olive)}
@@ -158,7 +163,7 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--ink2);display:flex;justify
   .strip .wrap{grid-template-columns:minmax(0,1fr)}
   .strip div.c{border-left:0;padding-left:0;border-top:1px solid var(--line)}
   .strip div.c:first-child{border-top:0}
-  .p1{width:78%}.p2{width:70%}.p3{width:72%;left:4%}
+  .p1{width:70%}.p3{width:60%;left:0}.photo{left:8%}
   nav .btn{display:none}
 }
 </style>
@@ -186,23 +191,15 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--ink2);display:flex;justify
       <a class="btn line" href="#contact">Contact</a>
     </div>
   </div>
-  <div class="stage rv" aria-hidden="true">
-    <div class="panel p1">
+  <div class="stage rv">
+    <figure class="photo"><img src="shot-luciana.jpg" alt="Luciana Córdoba working at her laptop"></figure>
+    <div class="panel p1" aria-hidden="true">
       <div class="ph"><span>Operations agent</span><span>24/7</span></div>
       <div class="msg a">Gate 2 left open for 3 min.</div>
       <div class="msg b">Notified the building manager and logged the event.</div>
       <div class="tick"><span class="dot"></span>Handled by agent</div>
     </div>
-    <div class="panel p2">
-      <div class="ph"><span>Network map</span><span>GIS</span></div>
-      <svg viewBox="0 0 220 130" width="100%" fill="none">
-        <path d="M8 104 C40 86 54 98 82 72 S130 40 150 52 S196 30 212 18" stroke="var(--olive)" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M14 30 C50 44 70 28 104 50 S160 104 206 96" stroke="var(--ink2)" stroke-width="1.4" stroke-dasharray="4 5" stroke-linecap="round"/>
-        <path d="M30 122 C60 100 90 118 120 96" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="82" cy="72" r="5" fill="var(--olive)"/><circle cx="150" cy="52" r="5" fill="var(--ink)"/><circle cx="104" cy="50" r="3.5" fill="var(--ink2)"/>
-      </svg>
-    </div>
-    <div class="panel p3">
+    <div class="panel p3" aria-hidden="true">
       <div class="ph"><span>Executive view</span><span>Weekly</span></div>
       <div class="bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:70%"></i><i class="on" style="height:92%"></i><i style="height:64%"></i></div>
     </div>
@@ -226,7 +223,7 @@ footer{padding:36px 0 48px;font-size:14px;color:var(--ink2);display:flex;justify
     </div>
     <div class="note rv">
       <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="8" width="11" height="7.5" rx="2"/><path d="M6 8V6a3 3 0 0 1 6 0v2"/></svg>
-      <span>Some of this work is for public-sector and private clients under confidentiality. Those projects are described by what I built and how — without client names, internal data, screenshots or locations. Data case studies are labelled as such. Full walkthroughs available on request.</span>
+      <span>Some of this work is for public-sector and private clients under confidentiality. Screens are partial previews: client names, figures and internal logic are blurred or left out, and government work is described without screenshots. Data case studies are labelled as such. Full walkthroughs available on request.</span>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -281,7 +278,7 @@ const art = {
   polo:`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#FBF8F3"/><rect x="0" y="150" width="320" height="50" fill="#17130F"/><path d="M60 40 L230 140" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/><rect x="214" y="126" width="46" height="18" rx="6" transform="rotate(30 237 135)" fill="#5B3A1A"/><circle cx="120" cy="120" r="12" fill="#fff" stroke="#E7DED0"/>${[0,1,2,3].map(i=>`<rect x="${24+i*72}" y="162" width="60" height="26" rx="6" fill="#2A241E"/>`).join('')}</svg>`
 };
 const P = [
- {cat:'ai',art:'agents',badge:'Own product',title:'ACCESSA',ctx:'Multi-agent PropTech SaaS · 2026 – present',
+ {cat:'ai',img:'shot-accessa-tower.jpg',inset:'shot-accessa-app.jpg',peek:1,imgAlt:'ACCESSA 24/7 multi-agent control tower and tenant app',badge:'Own product',title:'ACCESSA',ctx:'Multi-agent PropTech SaaS · 2026 – present',
   d:'Smart access control, parking and door monitoring for buildings, run by a 24/7 multi-agent operations center. Coordinated AI agents handle access and door events and attend residents through a WhatsApp bot, with dedicated views for property managers, owners and tenants.',
   tags:['Multi-agent orchestration','WhatsApp bot','SaaS design','Claude']},
  {cat:'gov',art:'platform',badge:'Confidential',conf:1,title:'Integrated Management Platform',ctx:'Provincial government · Data & AI lead · 2026 – present',
@@ -298,9 +295,9 @@ const P = [
   d:'Three AI agents built on a Python risk model pulled from historical Jira data: pre-testing risk scoring with bilingual escalations, a weekly executive report and a daily QA digest.',
   res:'<b>Result:</b> testing time compounds about 0.75× per QA rejection. Scoring a live backlog flagged 6 tickets as critical and 2 as blocked on missing requirements before they reached QA.',
   tags:['AI agents','Prompt design','Python','JQL'],link:'https://github.com/lucianacordoba/ai-sprint-risk-agent'},
- {cat:'ai',art:'collect',badge:'Prototype',title:'AI Collections Agent',ctx:'"AI employee" for small businesses · 2026',
-  d:'A prototype agent that takes over a repetitive back-office task: it follows up overdue invoices, offers payment plans and escalates to a human reviewer, trained on each company\'s own data and connected to its tools.',
-  tags:['AI agents','Automation','Human in the loop']},
+ {cat:'ai',img:'shot-ai-team-panel.jpg',inset:'shot-collections-approve.jpg',peek:1,imgAlt:'AI team panel: employees, live activity and approvals',badge:'Prototype',title:'AI Employees for SMBs',ctx:'Agents + n8n automations · 2026',
+  d:'"AI employees" that each own one back-office job — front desk, document entry, collections — inside the tools a company already uses. A live panel shows what each one did, and anything sensitive waits for a human to approve.',
+  tags:['AI agents','n8n','WhatsApp','Human in the loop']},
  {cat:'data',fig:'+33%',figL:'testing time on 5-point vs 8-point tickets',badge:'Case study',title:'Predictive Risk Model for Software Delivery',ctx:'Case study · synthetic Jira data · Python',
   d:'Mined a 210-ticket Jira changelog for a delay pattern and fit a regression that recovered an empirical rule for rework, with a risk flag that catches high-risk tickets before they derail a sprint.',
   res:'<b>Result:</b> 5-point tickets took 33% longer than 8-point tickets, plus a formula for how much each QA rejection costs in rework time.',
@@ -317,16 +314,21 @@ const P = [
   d:'Normalized multi-currency revenue to USD before measuring anything else — seasonality, return rates and stockout losses.',
   res:'<b>Result:</b> holiday revenue ran 93% above the yearly average; stockouts in the worst-hit category cost an estimated $13.6K in lost sales.',
   tags:['Python','Retail','Multi-currency'],link:'https://github.com/lucianacordoba/global-retail-analysis'},
+ {cat:'web',img:'shot-studio-dashboards.jpg',pos:'82% 50%',imgAlt:'LUCSTUDIO website: your own dashboard section',badge:'Live site',title:'LUCSTUDIO — Studio Website',ctx:'Web design & art direction studio · 2026',
+  d:'My own studio\'s bilingual website, and its key idea: every site we launch comes with a dashboard in the brand\'s own look that shows visits, enquiries and sales each month, with a clear takeaway to decide on.',
+  tags:['Art direction','Client dashboards','Bilingual ES/EN'],link:'https://lucstudio.com.ar',linkL:'Visit the site →'},
  {cat:'web',art:'coffee',badge:'Client · anonymized',conf:1,title:'Specialty Coffee Brand',ctx:'Website redesign & art direction',
   d:'Full redesign of a specialty coffee roaster\'s website: editorial layout, a calmer type system and product storytelling built only from the brand\'s real packaging and photography. Shown here without the client\'s name or logo.',
   tags:['UI/UX','Art direction','No-code']},
- {cat:'web',img:'client-dashboard.png',imgAlt:'Monthly results dashboard designed for the firm’s clients, with demo data',badge:'Client · anonymized',conf:1,title:'Accounting & Law Firm',ctx:'Homepage audit & redesign proposal',
+ {cat:'web',img:'shot-firm-sectors.jpg',inset:'shot-firm-dashboard.jpg',peek:1,imgAlt:'Sector selector and monthly client dashboard (demo data)',badge:'Client · anonymized',conf:1,title:'Accounting & Law Firm',ctx:'Homepage audit & redesign proposal',
   d:'Audit of an accounting and law firm\'s homepage and a before/after redesign proposal: clearer services, a sector selector and a monthly results dashboard for each client (shown here with demo data, no client names or photos).',
   tags:['Web audit','UI/UX','Client dashboard']},
  {cat:'web',art:'polo',badge:'Client · anonymized',conf:1,title:'Polo Equipment Store',ctx:'Online catalog & ordering',
   d:'A product catalog for a polo and saddlery workshop, with a rotating photo showcase and an order built item by item in a fixed bar, ready to send by message.',
   tags:['E-commerce','UI design','Responsive']}
 ];
+const ORDER=['ACCESSA','AI Employees for SMBs','Integrated Management Platform','LUCSTUDIO — Studio Website','Accounting & Law Firm','HidroPlan IA','VialPlan','AI Sprint Risk & Reporting Agent','Specialty Coffee Brand','Polo Equipment Store'];
+P.sort((a,b)=>{const i=x=>{const k=ORDER.indexOf(x.title);return k<0?99:k};return i(a)-i(b)});
 const CATS=[['all','All'],['ai','AI & agents'],['gov','Public sector & GIS'],['data','Data analysis'],['web','Web & design']];
 const R=[
  ['Aug 2026 – now','Data & AI Lead — Integrated Management Platform','Provincial government · Public works & water (confidential)','Lead data and AI for a platform that unifies water and road systems; AI executive assistant, GIS web apps, executive dashboards and reports under tight deadlines.'],
@@ -338,7 +340,7 @@ const R=[
  ['Feb 2022 – Dec 2023','Sales Analyst & Marketing Manager','Buho Negro Showroom','Power BI conversion and ROI dashboards; data-driven campaigns that lifted engagement by 60%+.']
 ];
 const S=[
- ['AI & multi-agent systems',['Multi-agent architecture','Agent orchestration','AI assistants','WhatsApp bots','Prompt design','Claude · Gemini','GitHub']],
+ ['AI & multi-agent systems',['Multi-agent architecture','Agent orchestration','n8n automations','AI assistants','WhatsApp bots','Prompt design','Claude · Gemini','GitHub']],
  ['Data & analytics',['SQL (MySQL)','Advanced Excel','Google Sheets','Power BI','Tableau','Datawrapper','Python (basic)','ETL','KPI design']],
  ['GIS & geospatial',['KML / GeoJSON','Multi-source consolidation','Interactive web maps','Sentinel / Landsat','NDWI · NDVI']],
  ['Management & design',['Jira & JQL','Scrum / Kanban','Executive reporting','UI/UX','Figma','No-code web','Data storytelling']]
@@ -353,10 +355,10 @@ const E=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid');
 grid.innerHTML=P.map(p=>`<article class="card rv" data-cat="${p.cat}">
-  <div class="thumb${p.fig?' figt':''}">${p.img?`<img src="${p.img}" alt="${esc(p.imgAlt||p.title)}" loading="lazy">`:p.fig?`<div class="fg"><b>${esc(p.fig)}</b><span>${esc(p.figL)}</span></div>`:art[p.art]}${p.badge?`<span class="badge${p.conf?' conf':''}">${esc(p.badge)}</span>`:''}</div>
+  <div class="thumb${p.fig?' figt':''}">${p.img?`<img src="${p.img}" alt="${esc(p.imgAlt||p.title)}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}>${p.inset?`<div class="inset"><img src="${p.inset}" alt="" loading="lazy"></div>`:''}${p.peek?`<span class="peek">Partial preview</span>`:''}`:p.fig?`<div class="fg"><b>${esc(p.fig)}</b><span>${esc(p.figL)}</span></div>`:art[p.art]}${p.badge?`<span class="badge${p.conf?' conf':''}">${esc(p.badge)}</span>`:''}</div>
   <div class="body"><div class="ctx">${esc(p.ctx)}</div><h3>${esc(p.title)}</h3><p>${esc(p.d)}</p>${p.res?`<p class="res">${p.res}</p>`:''}
   <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-  ${p.link?`<a class="more" href="${p.link}">View on GitHub →</a>`:p.conf?`<a class="more" href="#contact">Request a walkthrough →</a>`:''}</div></article>`).join('');
+  ${p.link?`<a class="more" href="${p.link}">${p.linkL||'View on GitHub →'}</a>`:p.conf?`<a class="more" href="#contact">Request a walkthrough →</a>`:''}</div></article>`).join('');
 const f=document.getElementById('filters');
 f.innerHTML=CATS.map(([k,l],i)=>`<button class="chip" data-k="${k}" aria-pressed="${i===0}">${l}<small>${k==='all'?P.length:P.filter(p=>p.cat===k).length}</small></button>`).join('');
 const setF=k=>{f.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));grid.querySelectorAll('.card').forEach(c=>{c.hidden=!(k==='all'||c.dataset.cat===k);c.classList.add('in')});try{localStorage.setItem('pf',k)}catch(e){}};
